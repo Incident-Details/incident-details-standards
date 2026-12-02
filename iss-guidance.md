@@ -37,9 +37,10 @@ The six Base metrics in order, then `/H:` and the harms joined by `+`, for examp
 
 - People: use the number of **people**; when only records are given, use records. Never use a count that only the
   attacker gives unless the incident is confirmed by the victim or an authority.
-- Organisations: the victim counts as 1. Add the organisations harmed through it when a source states or names them. Breadth and severity describe **the same organisations**:
-  if the victim suffered badly and many others mildly, rate both pairs and keep the one with the larger product
-  (weights: breadth L .30 M .45 H .60 V .80 X 1; severity 1 .20 2 .45 3 .70 4 1); list only that pair's harms.
+- Organisations: the victim counts as 1. Add the organisations harmed through it when a source states or names them.
+- For every party, breadth and severity describe **the same** people, organisations or population: see settled
+  case 1 (weights: people breadth L .30 M .50 H .70 V .85 X 1; organisations L .30 M .45 H .60 V .80 X 1;
+  society L .40 M .60 H .80 V .90 X 1; severity 1 .20 2 .45 3 .70 4 1).
 - Society: only when a shared function was actually affected (see S harms). Being in a critical sector is not enough.
 
 ## Severity: one scale for every party and every harm
@@ -115,6 +116,41 @@ Duration and irreversibility are part of severity: what cannot be undone is 4.
    `N` / `0`. Do not guess.
 4. Prefer the lower level when two are plausible.
 5. Note the facts used beside each rating ("health data of 5.6M patients taken; hospitals on diversion for weeks").
+
+## Settled cases
+
+These answer the questions raters met most often. They apply to every party.
+
+1. **The larger pair, for every party.** Breadth and severity describe the same people, organisations or
+   population. When a few suffered badly and many mildly, rate both pairs and keep the one with the larger product:
+   57 million users with basic data taken (V × 1: 0.17) and 600,000 drivers whose licence numbers were taken
+   (H × 3: 0.49) give `PB:H/PS:3`. List only the harms of the pair kept.
+2. **Organisations reached through a supplier.** A client whose customers' data was taken through its supplier
+   suffers a harm of its own: notifications to make, customers' trust. Rate it `O-TRU1`, or `O-TRU2` when a source
+   states contracts lost, regulators involved or a clear public cost to the client. Rate `O-PRI` only for the
+   client's own business information (contracts, pricing, its own customer list as a business asset). Do not copy
+   the people's privacy harm onto the organisations.
+3. **Loss of control (`O-SEC`)** means the attacker held administrative control: domain or directory
+   administration, signing keys, the systems as a whole, a defaced public site. One employee's mailbox or account
+   taken is not loss of control: it is the way in. Temporary 2, lasting 3.
+4. **Sale listings.** A data set offered for sale is established when someone other than the seller examined it
+   (the victim, a regulator, a journalist, a researcher, Have I Been Pwned). Otherwise it is a claim, and
+   establishes nothing.
+5. **Counts.** Use the count the victim, an authority or a credible examiner gives. On a confirmed incident, an
+   attacker's count the victim has not confirmed stays out (`PB:U`). A range: its lower bound. "Up to N" from the
+   victim: N.
+6. **Kinds of personal data not in the table:**
+   - welfare, income or debt situation, insurance claims: like financial data (taken 2, published 3);
+   - union membership, political opinion, religion, sexual life, criminal records: like health data (taken 3);
+   - data that only reveals someone is a patient of an ordinary practice: 2; clinical or specialist data: 3;
+   - membership of an adult or dating site: like sexual data (taken 3).
+7. **Children's data** only when the source says the people are minors, or the organisation serves only minors
+   (schools, youth clubs). Members of a federation or students of a university are not, by that alone.
+8. **Money without revenue.** When revenue is unknown, rate `O-PRO` only from what a source says of its weight:
+   a loss covered from reserves 2, a loss the organisation needed outside help to survive 3, insolvency 4.
+   Otherwise leave it out.
+9. **Products exploited at many victims** with no single victim named: organisations' breadth from the stated
+   count of victims, severity from what was done to them; `OB:U` when no count is given.
 
 ## Examples
 
