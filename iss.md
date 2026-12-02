@@ -82,18 +82,23 @@ be undone is `4`.
 ### 3.4 Harms: what kind (H)
 
 Each party can suffer several harms. Each is written `party-KIND severity`, such as `P-PRI3`.
+Each party has its own kinds, marked below; any other pair MUST be rejected.
 
 <!-- generated:harms -->
-| Code | Kind |
-|---|---|
-| `LIF` | Life and health |
-| `MIN` | Mental wellbeing |
-| `PRI` | Privacy and confidentiality |
-| `PRO` | Property and money |
-| `FUN` | Ability to function |
-| `SEC` | Security |
-| `TRU` | Trust |
+| Code | Kind | People | Organisations | Society |
+|---|---|---|---|---|
+| `LIF` | Life and health | ✓ |  |  |
+| `MIN` | Mental wellbeing | ✓ |  |  |
+| `PRI` | Privacy and confidentiality | ✓ | ✓ |  |
+| `PRO` | Property and money | ✓ | ✓ |  |
+| `FUN` | Ability to function | ✓ | ✓ | ✓ |
+| `SEC` | Security | ✓ | ✓ | ✓ |
+| `TRU` | Trust |  | ✓ | ✓ |
 <!-- /generated:harms -->
+
+Life and mental wellbeing are harms to people only. A death is a harm to the people who died; the hospital or the
+population suffers the loss of a function (`O-FUN`, `S-FUN`). Trust is an organisation's reputation, or a
+population's confidence in an institution.
 
 ### 3.5 Rules
 
