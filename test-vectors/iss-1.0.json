@@ -1,0 +1,265 @@
+{
+  "standard": "ISS",
+  "version": "1.0",
+  "about": "An implementation of ISS 1.0 must give these scores, levels and sub-scores, rounded to one decimal.",
+  "reference": [
+    {
+      "name": "NotPetya at Maersk (2017)",
+      "note": "Global shipping halted for about ten days, 45,000 PCs rebuilt, about $300M lost on $31B revenue.",
+      "vector": "ISS:1.0/OC:N/OI:H/OA:H/OL:L/PN:N/PD:N/PC:N/PS:N/SE:H/SR:G/SC:X/SL:H",
+      "expected": {
+        "score": 9.9,
+        "level": "critical",
+        "subscores": {
+          "organisation": 8.6,
+          "people": 0,
+          "society": 9.3
+        },
+        "known": 12,
+        "provisional": false
+      }
+    },
+    {
+      "name": "Change Healthcare (2024)",
+      "note": "US claims processing down for a month, data on about 100M people stolen, $2.87B lost on about $400B revenue.",
+      "vector": "ISS:1.0/OC:U/OI:L/OA:X/OL:L/PN:X/PD:S/PC:T/PS:R/SE:H/SR:C/SC:X/SL:X",
+      "expected": {
+        "score": 10,
+        "level": "critical",
+        "subscores": {
+          "organisation": 8.5,
+          "people": 8.6,
+          "society": 9.7
+        },
+        "known": 11,
+        "provisional": false
+      }
+    },
+    {
+      "name": "Equifax (2017)",
+      "note": "Identity data on 147M people stolen, about $1.4B in costs on $3.4B revenue, no outage.",
+      "vector": "ISS:1.0/OC:U/OI:N/OA:N/OL:X/PN:X/PD:F/PC:T/PS:N/SE:N/SR:U/SC:N/SL:X",
+      "expected": {
+        "score": 9.9,
+        "level": "critical",
+        "subscores": {
+          "organisation": 9,
+          "people": 6.5,
+          "society": 6.5
+        },
+        "known": 10,
+        "provisional": false
+      }
+    },
+    {
+      "name": "Colonial Pipeline (2021)",
+      "note": "Fuel pipeline shut for six days across the US East Coast, $4.4M ransom, about 100 GB of corporate data and about 6,000 people's data stolen.",
+      "vector": "ISS:1.0/OC:M/OI:L/OA:M/OL:U/PN:L/PD:F/PC:T/PS:N/SE:H/SR:R/SC:M/SL:L",
+      "expected": {
+        "score": 8.9,
+        "level": "high",
+        "subscores": {
+          "organisation": 6.8,
+          "people": 1.9,
+          "society": 5.7
+        },
+        "known": 11,
+        "provisional": false
+      }
+    },
+    {
+      "name": "A 50-person firm hit by ransomware",
+      "note": "Encrypted and restored in five days, 3,000 clients' identity documents stolen, $400,000 lost on $5M revenue.",
+      "vector": "ISS:1.0/OC:U/OI:L/OA:M/OL:H/PN:L/PD:F/PC:T/PS:N/SE:N/SR:U/SC:N/SL:N",
+      "expected": {
+        "score": 8.8,
+        "level": "high",
+        "subscores": {
+          "organisation": 8.5,
+          "people": 1.9,
+          "society": 0
+        },
+        "known": 10,
+        "provisional": false
+      }
+    },
+    {
+      "name": "Source code and signing keys stolen from a software vendor",
+      "note": "Repositories and a code-signing key taken and published; no personal data, no outage.",
+      "vector": "ISS:1.0/OC:H/OI:N/OA:N/OL:U/PN:N/PD:N/PC:N/PS:N/SE:N/SR:U/SC:U/SL:U",
+      "expected": {
+        "score": 6,
+        "level": "medium",
+        "subscores": {
+          "organisation": 6,
+          "people": 0,
+          "society": 0
+        },
+        "known": 8,
+        "provisional": false
+      }
+    },
+    {
+      "name": "A credential breach of 8.6M accounts",
+      "note": "Email addresses and password hashes stolen and sold; nothing else known.",
+      "vector": "ISS:1.0/OC:U/OI:U/OA:U/OL:U/PN:M/PD:C/PC:P/PS:U/SE:U/SR:U/SC:U/SL:U",
+      "expected": {
+        "score": 4,
+        "level": "medium",
+        "subscores": {
+          "organisation": 0,
+          "people": 4,
+          "society": 0
+        },
+        "known": 3,
+        "provisional": true
+      }
+    },
+    {
+      "name": "A 90-minute DDoS on a national login service",
+      "note": "Government services unreachable country-wide for an hour and a half; no data involved.",
+      "vector": "ISS:1.0/OC:N/OI:N/OA:L/OL:U/PN:N/PD:N/PC:N/PS:N/SE:H/SR:C/SC:N/SL:U",
+      "expected": {
+        "score": 3.3,
+        "level": "low",
+        "subscores": {
+          "organisation": 1.5,
+          "people": 0,
+          "society": 2.1
+        },
+        "known": 10,
+        "provisional": false
+      }
+    },
+    {
+      "name": "An unverified leak-site claim",
+      "note": "A ransomware group lists a company. Nothing else is known.",
+      "vector": "ISS:1.0/OC:U/OI:U/OA:U/OL:U/PN:U/PD:U/PC:T/PS:U/SE:U/SR:U/SC:U/SL:U",
+      "expected": {
+        "score": 0.4,
+        "level": "low",
+        "subscores": {
+          "organisation": 0,
+          "people": 0.4,
+          "society": 0
+        },
+        "known": 1,
+        "provisional": true
+      }
+    }
+  ],
+  "edges": [
+    {
+      "name": "Nothing known",
+      "vector": "ISS:1.0/OC:U/OI:U/OA:U/OL:U/PN:U/PD:U/PC:U/PS:U/SE:U/SR:U/SC:U/SL:U",
+      "expected": {
+        "score": 0,
+        "level": "low",
+        "subscores": {
+          "organisation": 0,
+          "people": 0,
+          "society": 0
+        },
+        "known": 0,
+        "provisional": true
+      }
+    },
+    {
+      "name": "No harm at all",
+      "vector": "ISS:1.0/OC:U/OI:N/OA:N/OL:N/PN:N/PD:N/PC:N/PS:N/SE:N/SR:L/SC:N/SL:N",
+      "expected": {
+        "score": 0,
+        "level": "low",
+        "subscores": {
+          "organisation": 0,
+          "people": 0,
+          "society": 0
+        },
+        "known": 11,
+        "provisional": false
+      }
+    },
+    {
+      "name": "Every metric at its highest",
+      "vector": "ISS:1.0/OC:U/OI:H/OA:X/OL:X/PN:X/PD:S/PC:P/PS:D/SE:H/SR:G/SC:X/SL:X",
+      "expected": {
+        "score": 10,
+        "level": "critical",
+        "subscores": {
+          "organisation": 9.9,
+          "people": 9.9,
+          "society": 9.7
+        },
+        "known": 11,
+        "provisional": false
+      }
+    },
+    {
+      "name": "Data taken, count unknown",
+      "vector": "ISS:1.0/OC:U/OI:U/OA:U/OL:U/PN:U/PD:B/PC:T/PS:U/SE:U/SR:U/SC:U/SL:U",
+      "expected": {
+        "score": 0.4,
+        "level": "low",
+        "subscores": {
+          "organisation": 0,
+          "people": 0.4,
+          "society": 0
+        },
+        "known": 2,
+        "provisional": true
+      }
+    },
+    {
+      "name": "Essential service halted, duration unknown",
+      "vector": "ISS:1.0/OC:U/OI:U/OA:U/OL:U/PN:U/PD:U/PC:N/PS:U/SE:H/SR:C/SC:U/SL:U",
+      "expected": {
+        "score": 2.1,
+        "level": "low",
+        "subscores": {
+          "organisation": 0,
+          "people": 0,
+          "society": 2.1
+        },
+        "known": 3,
+        "provisional": true
+      }
+    },
+    {
+      "name": "Three metrics known: provisional",
+      "vector": "ISS:1.0/OC:U/OI:L/OA:M/OL:U/PN:U/PD:U/PC:N/PS:U/SE:U/SR:U/SC:U/SL:U",
+      "expected": {
+        "score": 5.1,
+        "level": "medium",
+        "subscores": {
+          "organisation": 5.1,
+          "people": 0,
+          "society": 0
+        },
+        "known": 3,
+        "provisional": true
+      }
+    },
+    {
+      "name": "Four metrics known: not provisional",
+      "vector": "ISS:1.0/OC:U/OI:L/OA:M/OL:U/PN:U/PD:U/PC:N/PS:N/SE:U/SR:U/SC:U/SL:U",
+      "expected": {
+        "score": 5.1,
+        "level": "medium",
+        "subscores": {
+          "organisation": 5.1,
+          "people": 0,
+          "society": 0
+        },
+        "known": 4,
+        "provisional": false
+      }
+    }
+  ],
+  "invalid": [
+    "ISS:2.0/OC:U/OI:U/OA:U/OL:U/PN:U/PD:U/PC:U/PS:U/SE:U/SR:U/SC:U/SL:U",
+    "ISS:1.0/OI:U/OC:U/OA:U/OL:U/PN:U/PD:U/PC:U/PS:U/SE:U/SR:U/SC:U/SL:U",
+    "ISS:1.0/OC:U/OI:M/OA:U/OL:U/PN:U/PD:U/PC:U/PS:U/SE:U/SR:U/SC:U/SL:U",
+    "ISS:1.0/OC:U/OI:U/OA:U/OL:U/PN:U/PD:U/PC:U/PS:U/SE:U/SR:N/SC:U/SL:U",
+    "ISS:1.0/OC:U/OI:U/OA:U/OL:U/PN:U/PD:U/PC:U/PS:U/SE:U/SR:U/SC:U"
+  ]
+}

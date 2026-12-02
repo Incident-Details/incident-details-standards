@@ -1,0 +1,1132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.incidentdetails.com/schema/irf-1.0.json",
+  "title": "Incident Record Format 1.0",
+  "description": "One cyber incident record. Free to implement (CC0 1.0).",
+  "type": "object",
+  "required": [
+    "irf",
+    "id",
+    "state",
+    "title",
+    "summary",
+    "dates",
+    "classification",
+    "severity",
+    "victim",
+    "references"
+  ],
+  "properties": {
+    "irf": {
+      "const": "1.0"
+    },
+    "marking": {
+      "const": "TLP:CLEAR",
+      "description": "Traffic Light Protocol 2.0 marking. Published records are always TLP:CLEAR."
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^INC-\\d{4}-\\d{5,}$"
+    },
+    "url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "state": {
+      "enum": [
+        "published",
+        "withdrawn"
+      ]
+    },
+    "lang": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "dates": {
+      "type": "object",
+      "required": [
+        "disclosed"
+      ],
+      "properties": {
+        "disclosed": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "occurred": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "confirmed": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "published": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updated": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "claim": {
+      "anyOf": [
+        {
+          "type": "object",
+          "description": "Present when an attacker publicly claimed the incident. victimResponse is null until a check has been made.",
+          "properties": {
+            "claimedOn": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            "victimResponse": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "confirmed",
+                    "denied",
+                    "none-found"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "responseOn": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "responseSource": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "checkedOn": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "checkMethod": {
+              "enum": [
+                "sample",
+                "register",
+                null
+              ],
+              "description": "sample: checked by hand in a fixed random order. register: found in a regulator's register of breach notices."
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "classification": {
+      "type": "object",
+      "required": [
+        "vector",
+        "impact",
+        "motive",
+        "confidence"
+      ],
+      "properties": {
+        "vector": {
+          "enum": [
+            "phishing",
+            "social-engineering",
+            "vulnerability-exploit",
+            "zero-day",
+            "credential-abuse",
+            "supply-chain",
+            "misconfiguration",
+            "insider",
+            "malware",
+            "physical",
+            "unknown"
+          ]
+        },
+        "impact": {
+          "enum": [
+            "extortion",
+            "data-theft",
+            "exposure",
+            "destruction",
+            "disruption",
+            "financial-theft",
+            "unknown"
+          ]
+        },
+        "motive": {
+          "enum": [
+            "financial",
+            "espionage",
+            "hacktivism",
+            "sabotage",
+            "unknown"
+          ]
+        },
+        "causes": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "ICE-000",
+              "ICE-101",
+              "ICE-102",
+              "ICE-103",
+              "ICE-104",
+              "ICE-105",
+              "ICE-201",
+              "ICE-202",
+              "ICE-203",
+              "ICE-301",
+              "ICE-302",
+              "ICE-303",
+              "ICE-304",
+              "ICE-401",
+              "ICE-402",
+              "ICE-403",
+              "ICE-501",
+              "ICE-502",
+              "ICE-503",
+              "ICE-601",
+              "ICE-602",
+              "ICE-701",
+              "ICE-702"
+            ]
+          }
+        },
+        "confidence": {
+          "enum": [
+            "confirmed",
+            "reported",
+            "claimed",
+            "disputed"
+          ]
+        },
+        "actorType": {
+          "enum": [
+            "criminal",
+            "state",
+            "hacktivist",
+            "insider",
+            "lone-individual",
+            "unknown"
+          ]
+        },
+        "responseStatus": {
+          "enum": [
+            "ongoing",
+            "contained",
+            "resolved",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "severity": {
+      "type": "object",
+      "required": [
+        "system",
+        "version",
+        "score",
+        "vector"
+      ],
+      "properties": {
+        "system": {
+          "const": "ISS"
+        },
+        "version": {
+          "type": "string"
+        },
+        "score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "level": {
+          "enum": [
+            "critical",
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "provisional": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "subscores": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "organisation": {
+                  "type": "number"
+                },
+                "people": {
+                  "type": "number"
+                },
+                "society": {
+                  "type": "number"
+                }
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "metricsKnown": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "vector": {
+          "type": "string",
+          "pattern": "^ISS:\\d+\\.\\d+(/[A-Z]{1,2}:[A-Z])+$"
+        }
+      }
+    },
+    "harm": {
+      "type": "object",
+      "properties": {
+        "data": {
+          "anyOf": [
+            {
+              "enum": [
+                "none",
+                "exposed",
+                "stolen",
+                "published"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sensitivity": {
+          "anyOf": [
+            {
+              "enum": [
+                "none",
+                "basic",
+                "credentials",
+                "financial",
+                "special"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "integrity": {
+          "anyOf": [
+            {
+              "enum": [
+                "none",
+                "altered",
+                "destroyed"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "disrupted": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "safety": {
+          "anyOf": [
+            {
+              "enum": [
+                "none",
+                "risk",
+                "injury",
+                "death"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "service": {
+          "anyOf": [
+            {
+              "enum": [
+                "none",
+                "degraded",
+                "halted"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reach": {
+          "anyOf": [
+            {
+              "enum": [
+                "local",
+                "regional",
+                "national",
+                "global"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "downstreamOrgs": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "victim": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^ORG-\\d{5,}$"
+        },
+        "name": {
+          "type": "string"
+        },
+        "slug": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sectors": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "agriculture",
+              "mining",
+              "utilities",
+              "construction",
+              "manufacturing",
+              "wholesale",
+              "retail",
+              "transportation",
+              "information",
+              "finance",
+              "real-estate",
+              "professional-services",
+              "management",
+              "administrative-services",
+              "education",
+              "healthcare",
+              "arts-entertainment",
+              "accommodation-food",
+              "other-services",
+              "public-administration",
+              "unknown"
+            ]
+          }
+        },
+        "countries": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$"
+          }
+        },
+        "annualRevenueUsd": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "employees": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "actors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "slug"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^(ACT|ORG)-\\d{5,}$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "aliases": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "externalIds": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "attribution": {
+            "type": "object",
+            "required": [
+              "basis"
+            ],
+            "properties": {
+              "basis": {
+                "enum": [
+                  "self-claimed",
+                  "victim-statement",
+                  "government-attribution",
+                  "court-finding",
+                  "vendor-report",
+                  "press-report"
+                ]
+              },
+              "source": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "individuals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "slug"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^(ACT|ORG)-\\d{5,}$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "aliases": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "externalIds": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "attribution": {
+            "type": "object",
+            "required": [
+              "basis"
+            ],
+            "properties": {
+              "basis": {
+                "enum": [
+                  "self-claimed",
+                  "victim-statement",
+                  "government-attribution",
+                  "court-finding",
+                  "vendor-report",
+                  "press-report"
+                ]
+              },
+              "source": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "malware": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "slug"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^(ACT|ORG)-\\d{5,}$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "aliases": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "externalIds": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "attribution": {
+            "type": "object",
+            "required": [
+              "basis"
+            ],
+            "properties": {
+              "basis": {
+                "enum": [
+                  "self-claimed",
+                  "victim-statement",
+                  "government-attribution",
+                  "court-finding",
+                  "vendor-report",
+                  "press-report"
+                ]
+              },
+              "source": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "products": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "slug"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^(ACT|ORG)-\\d{5,}$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "aliases": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "externalIds": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "attribution": {
+            "type": "object",
+            "required": [
+              "basis"
+            ],
+            "properties": {
+              "basis": {
+                "enum": [
+                  "self-claimed",
+                  "victim-statement",
+                  "government-attribution",
+                  "court-finding",
+                  "vendor-report",
+                  "press-report"
+                ]
+              },
+              "source": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "campaigns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "slug"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^(ACT|ORG)-\\d{5,}$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "aliases": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "externalIds": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "attribution": {
+            "type": "object",
+            "required": [
+              "basis"
+            ],
+            "properties": {
+              "basis": {
+                "enum": [
+                  "self-claimed",
+                  "victim-statement",
+                  "government-attribution",
+                  "court-finding",
+                  "vendor-report",
+                  "press-report"
+                ]
+              },
+              "source": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "thirdParties": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "slug"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^(ACT|ORG)-\\d{5,}$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "aliases": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "externalIds": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "attribution": {
+            "type": "object",
+            "required": [
+              "basis"
+            ],
+            "properties": {
+              "basis": {
+                "enum": [
+                  "self-claimed",
+                  "victim-statement",
+                  "government-attribution",
+                  "court-finding",
+                  "vendor-report",
+                  "press-report"
+                ]
+              },
+              "source": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "supplyChain": {
+      "type": "object",
+      "properties": {
+        "role": {
+          "enum": [
+            "origin",
+            "second-order",
+            null
+          ],
+          "description": "origin: the attack started at this organisation and reached others; second-order: this organisation was reached through another."
+        },
+        "origins": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^INC-\\d{4}-\\d{5,}$"
+          }
+        },
+        "downstream": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^INC-\\d{4}-\\d{5,}$"
+          }
+        },
+        "downstreamTotal": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "affected": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "slug"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^(ACT|ORG)-\\d{5,}$"
+              },
+              "name": {
+                "type": "string"
+              },
+              "slug": {
+                "type": "string"
+              },
+              "aliases": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "externalIds": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "attribution": {
+                "type": "object",
+                "required": [
+                  "basis"
+                ],
+                "properties": {
+                  "basis": {
+                    "enum": [
+                      "self-claimed",
+                      "victim-statement",
+                      "government-attribution",
+                      "court-finding",
+                      "vendor-report",
+                      "press-report"
+                    ]
+                  },
+                  "source": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "impact": {
+      "type": "object",
+      "properties": {
+        "recordsAffected": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "peopleAffected": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "countBasis": {
+          "enum": [
+            "stated",
+            "claimed"
+          ],
+          "description": "Who gives recordsAffected and peopleAffected: stated by the organisation, an authority or someone who examined the data; or claimed by the attacker alone. A claimed count is left out of totals, and enters the score only when the incident itself is confirmed."
+        },
+        "lossUsd": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ransomDemandedUsd": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ransomPaidUsd": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "downtimeHours": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "vulnerabilities": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^CVE-\\d{4}-\\d{4,}$"
+      }
+    },
+    "techniques": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^T\\d{4}(\\.\\d{3})?$"
+      }
+    },
+    "indicators": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "type",
+          "value"
+        ],
+        "properties": {
+          "type": {
+            "enum": [
+              "ipv4",
+              "ipv6",
+              "domain",
+              "url",
+              "email",
+              "md5",
+              "sha1",
+              "sha256",
+              "crypto-address"
+            ]
+          },
+          "value": {
+            "type": "string"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "timeline": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "date",
+          "event"
+        ],
+        "properties": {
+          "date": {
+            "type": "string"
+          },
+          "event": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "references": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "format": "uri"
+      }
+    },
+    "crosswalk": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "veris": {
+      "type": "object"
+    },
+    "license": {
+      "type": "string"
+    }
+  }
+}

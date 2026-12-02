@@ -1,0 +1,242 @@
+{
+  "standard": "ICE",
+  "version": "1.0",
+  "entries": [
+    {
+      "id": "ICE-000",
+      "group": "Undetermined",
+      "name": "Cause not determined",
+      "definition": "The way the incident began has not been established or made public.",
+      "vector": "unknown",
+      "attack": []
+    },
+    {
+      "id": "ICE-101",
+      "group": "Identity and access",
+      "name": "Stolen credentials on an account without MFA",
+      "definition": "A valid username and password, obtained elsewhere, were used on an account or service that did not require a second factor.",
+      "vector": "credential-abuse",
+      "attack": [
+        "T1078"
+      ]
+    },
+    {
+      "id": "ICE-102",
+      "group": "Identity and access",
+      "name": "Credential stuffing or password reuse",
+      "definition": "Passwords leaked from other services were replayed at scale against the victim's login.",
+      "vector": "credential-abuse",
+      "attack": [
+        "T1110.004"
+      ]
+    },
+    {
+      "id": "ICE-103",
+      "group": "Identity and access",
+      "name": "Multi-factor authentication bypassed",
+      "definition": "A second factor was in place and was defeated: push fatigue, SIM swap, stolen session token or adversary-in-the-middle proxy.",
+      "vector": "credential-abuse",
+      "attack": [
+        "T1621",
+        "T1539",
+        "T1557"
+      ]
+    },
+    {
+      "id": "ICE-104",
+      "group": "Identity and access",
+      "name": "Compromised key, token or secret",
+      "definition": "An API key, access token, signing key or other machine credential was stolen or leaked and then used.",
+      "vector": "credential-abuse",
+      "attack": [
+        "T1552",
+        "T1528"
+      ]
+    },
+    {
+      "id": "ICE-105",
+      "group": "Identity and access",
+      "name": "Weak, default or guessed password",
+      "definition": "Access was gained by guessing or brute-forcing a password, or by using one left at its default.",
+      "vector": "credential-abuse",
+      "attack": [
+        "T1110",
+        "T1078.001"
+      ]
+    },
+    {
+      "id": "ICE-201",
+      "group": "Vulnerabilities",
+      "name": "Known vulnerability left unpatched",
+      "definition": "A publicly known vulnerability with an available fix was exploited on a system that had not been updated.",
+      "vector": "vulnerability-exploit",
+      "attack": [
+        "T1190",
+        "T1210"
+      ]
+    },
+    {
+      "id": "ICE-202",
+      "group": "Vulnerabilities",
+      "name": "Zero-day exploitation",
+      "definition": "A vulnerability was exploited before the vendor had released a fix.",
+      "vector": "zero-day",
+      "attack": [
+        "T1190",
+        "T1203"
+      ]
+    },
+    {
+      "id": "ICE-203",
+      "group": "Vulnerabilities",
+      "name": "Flaw in the victim's own application",
+      "definition": "A defect in software the victim built or operates (injection, broken access control, exposed object reference) was exploited.",
+      "vector": "vulnerability-exploit",
+      "attack": [
+        "T1190"
+      ]
+    },
+    {
+      "id": "ICE-301",
+      "group": "People",
+      "name": "Phishing message",
+      "definition": "An employee acted on a deceptive email or message: opened an attachment, followed a link or entered credentials.",
+      "vector": "phishing",
+      "attack": [
+        "T1566"
+      ]
+    },
+    {
+      "id": "ICE-302",
+      "group": "People",
+      "name": "Voice or help-desk social engineering",
+      "definition": "An attacker persuaded staff by phone or chat, typically a help desk, to reset credentials or grant access.",
+      "vector": "social-engineering",
+      "attack": [
+        "T1566.004",
+        "T1656"
+      ]
+    },
+    {
+      "id": "ICE-303",
+      "group": "People",
+      "name": "Payment or invoice fraud",
+      "definition": "Staff were deceived into sending money or changing payment details, usually through a compromised or spoofed mailbox.",
+      "vector": "social-engineering",
+      "attack": [
+        "T1534",
+        "T1656"
+      ]
+    },
+    {
+      "id": "ICE-304",
+      "group": "People",
+      "name": "Malicious download",
+      "definition": "A user installed malware presented as legitimate software, an update or a document, including through malicious advertising.",
+      "vector": "malware",
+      "attack": [
+        "T1204",
+        "T1189"
+      ]
+    },
+    {
+      "id": "ICE-401",
+      "group": "Third parties",
+      "name": "Compromise of a supplier or service provider",
+      "definition": "The attacker reached the victim, or the victim's data, through a vendor that had access to it.",
+      "vector": "supply-chain",
+      "attack": [
+        "T1199"
+      ]
+    },
+    {
+      "id": "ICE-402",
+      "group": "Third parties",
+      "name": "Compromised software update or dependency",
+      "definition": "Malicious code arrived inside software, an update or a library the victim trusted.",
+      "vector": "supply-chain",
+      "attack": [
+        "T1195"
+      ]
+    },
+    {
+      "id": "ICE-403",
+      "group": "Third parties",
+      "name": "Compromise of a shared platform",
+      "definition": "The victim's tenant or account on a shared cloud or SaaS platform was accessed as part of a wider campaign against that platform's customers.",
+      "vector": "supply-chain",
+      "attack": [
+        "T1199",
+        "T1078.004"
+      ]
+    },
+    {
+      "id": "ICE-501",
+      "group": "Configuration and exposure",
+      "name": "Publicly exposed database or storage",
+      "definition": "A database, storage bucket or file share was reachable from the internet without authentication.",
+      "vector": "misconfiguration",
+      "attack": [
+        "T1530"
+      ]
+    },
+    {
+      "id": "ICE-502",
+      "group": "Configuration and exposure",
+      "name": "Exposed remote access or admin service",
+      "definition": "A remote desktop, VPN, management interface or similar service was reachable from the internet and used as the way in.",
+      "vector": "misconfiguration",
+      "attack": [
+        "T1133"
+      ]
+    },
+    {
+      "id": "ICE-503",
+      "group": "Configuration and exposure",
+      "name": "Accidental disclosure",
+      "definition": "Data was published, sent to the wrong recipient or otherwise released by mistake, with no attacker involved in the initial exposure.",
+      "vector": "misconfiguration",
+      "attack": []
+    },
+    {
+      "id": "ICE-601",
+      "group": "Insiders",
+      "name": "Malicious insider",
+      "definition": "A current or former employee or contractor deliberately caused the incident.",
+      "vector": "insider",
+      "attack": [
+        "T1078"
+      ]
+    },
+    {
+      "id": "ICE-602",
+      "group": "Insiders",
+      "name": "Misuse of legitimate access",
+      "definition": "Someone with authorised access used it beyond what their role permitted, without intent to harm the organisation.",
+      "vector": "insider",
+      "attack": [
+        "T1078"
+      ]
+    },
+    {
+      "id": "ICE-701",
+      "group": "Physical",
+      "name": "Lost or stolen device or media",
+      "definition": "A laptop, phone, drive or paper record holding data was lost or stolen.",
+      "vector": "physical",
+      "attack": [
+        "T1052"
+      ]
+    },
+    {
+      "id": "ICE-702",
+      "group": "Physical",
+      "name": "Physical intrusion or tampering",
+      "definition": "An attacker gained physical access to premises or equipment, including planted devices and card skimmers.",
+      "vector": "physical",
+      "attack": [
+        "T1200"
+      ]
+    }
+  ]
+}
