@@ -49,6 +49,7 @@ older versions stay valid.
 | Path | Content |
 |---|---|
 | `inc-id.md`, `iss.md`, `ice.md`, `irf.md` | The specifications |
+| `iss-guidance.md` | How to rate an incident with ISS: the rubric and the settled cases |
 | `schema/irf-1.0.json` | The IRF JSON Schema (normative) |
 | `ice/ice-1.0.json` | The ICE entries, machine-readable |
 | `test-vectors/iss-1.0.json` | ISS vectors with the scores an implementation must give |
