@@ -19,20 +19,19 @@ same three parties. The concrete cases (personal data, downtime, stolen keys) li
 
 ## 2. Metric groups and score names
 
-The structure follows CVSS v4.
+The structure follows CVSS v4, without an environmental group. **The same facts give the same score, whoever does the
+scoring**: a reader's own priorities are not part of the standard.
 
 | Group | Question | Effect |
 |---|---|---|
 | **Base** | Who was harmed, how many, how badly? | Sets the score |
 | **Assurance** | How well established is it? | Lowers it |
-| **Context** | How much does it matter to me? | Adjusts it, for one reader only |
 | **Supplemental** | What else should a reader know? | None |
 
 | Score | Groups | Use |
 |---|---|---|
 | `ISS-B` | Base | The harm as recorded |
 | `ISS-BA` | Base, Assurance | A record's headline score |
-| `ISS-BC`, `ISS-BAC` | with Context | A reader's own score; never published as a record's score |
 
 A score is cited with its name, its vector and its date, because the facts change:
 `ISS-BA 7.3 · ISS:1.0/PB:M/PS:2/OB:L/OS:3/SB:H/SS:3/H:P-PRI2+O-FUN3+S-FUN3/AS:C · as of 2026-12-02`.
@@ -152,15 +151,7 @@ facts come out.
 
 A bare attacker's claim establishes no harm. It has no score until a source other than the attacker establishes one.
 
-## 7. Context (the reader's view)
-
-| Metric | Values | Effect |
-|---|---|---|
-| `RP`, `RO`, `RS` | `L` 0.5 · `M` 1.0 · `H` 1.5 · `X` = M | How much the people, organisations or society harmed matter to the reader. Multiplies that party's harm, capped at 1 |
-| `RC` | `Y` · `X` | Attack complexity counts for the reader: ISS-BC is multiplied by `T` 1.25 · `O` 1.00 · `A` 0.85 · `U` 1.00, capped at 10 |
-| `M*` | any Base value | A Base metric the reader replaces with what they know privately, such as `MPB:V` |
-
-## 8. Supplemental (shown, never scored)
+## 7. Supplemental (shown, never scored)
 
 | Metric | Values |
 |---|---|
@@ -181,7 +172,7 @@ attack:
 
 When several causes are established, the simplest sets it, because it is the one that let the incident happen.
 
-## 9. Levels
+## 8. Levels
 
 | Level | ISS-BA | Typically means |
 |---|---|---|
@@ -191,7 +182,7 @@ When several causes are established, the simplest sets it, because it is the one
 | High | 7.0–8.9 | Serious harm to millions, or to a function a population depends on |
 | Critical | 9.0–10.0 | Serious harm at national or wider scale, or loss of life |
 
-## 10. Reference incidents
+## 9. Reference incidents
 
 <!-- generated:anchors -->
 | Incident | Vector | ISS-B | ISS-BA |
@@ -208,7 +199,7 @@ When several causes are established, the simplest sets it, because it is the one
 `test-vectors/iss-1.0.json` holds these and further vectors at the edges of the formula, with the scores an
 implementation must give.
 
-## 11. Calibration, before ISS is declared stable
+## 10. Calibration, before ISS is declared stable
 
 1. **Ordering targets:** pairs of real incidents whose order nobody disputes. The weights must respect them.
 2. **Expert ranking:** practitioners rank pairs of real records. The weights are fitted to their rankings and the
@@ -216,7 +207,7 @@ implementation must give.
 3. **Agreement test:** two analysts rate the same records independently. The guidance is rewritten wherever they
    disagree.
 
-## 12. Limits
+## 11. Limits
 
 - The weights are provisional: set by judgement and checked against the reference incidents.
 - A record not rated by an analyst is rated by the rules of the guidance from its stored facts, which often leaves a
