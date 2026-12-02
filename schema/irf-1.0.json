@@ -278,37 +278,69 @@
           "type": "string"
         },
         "score": {
-          "type": "number",
-          "minimum": 0,
-          "maximum": 10
-        },
-        "level": {
-          "enum": [
-            "critical",
-            "high",
-            "medium",
-            "low"
-          ]
-        },
-        "provisional": {
           "anyOf": [
             {
-              "type": "boolean"
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10,
+              "description": "ISS-BA, the headline score. null when no harm is established."
             },
             {
               "type": "null"
             }
           ]
         },
-        "subscores": {
+        "base": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10,
+              "description": "ISS-B, the harm as recorded, before Assurance."
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "level": {
+          "anyOf": [
+            {
+              "enum": [
+                "critical",
+                "high",
+                "medium",
+                "low",
+                "none"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unscored": {
+          "anyOf": [
+            {
+              "enum": [
+                "claimed",
+                "no-harm-established"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "parties": {
           "anyOf": [
             {
               "type": "object",
               "properties": {
-                "organisation": {
+                "people": {
                   "type": "number"
                 },
-                "people": {
+                "organisations": {
                   "type": "number"
                 },
                 "society": {
@@ -321,19 +353,71 @@
             }
           ]
         },
-        "metricsKnown": {
+        "harms": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "party",
+              "kind",
+              "severity"
+            ],
+            "properties": {
+              "party": {
+                "enum": [
+                  "people",
+                  "organisations",
+                  "society"
+                ]
+              },
+              "kind": {
+                "enum": [
+                  "LIF",
+                  "MIN",
+                  "PRI",
+                  "PRO",
+                  "FUN",
+                  "SEC",
+                  "TRU"
+                ]
+              },
+              "severity": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 4
+              }
+            }
+          }
+        },
+        "assurance": {
           "anyOf": [
             {
-              "type": "integer"
+              "enum": [
+                "C",
+                "R",
+                "D",
+                "A",
+                "X"
+              ]
             },
             {
               "type": "null"
             }
           ]
         },
+        "supplemental": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "rated": {
+          "type": "boolean",
+          "description": "True when an analyst rated the Base from the sources."
+        },
         "vector": {
           "type": "string",
-          "pattern": "^ISS:\\d+\\.\\d+(/[A-Z]{1,2}:[A-Z])+$"
+          "pattern": "^ISS:\\d+\\.\\d+/PB:[NLMHVXU]/PS:[0-4U]/OB:[NLMHVXU]/OS:[0-4U]/SB:[NLMHVXU]/SS:[0-4U](/[A-Z]{1,2}:[A-Z0-9+\\-]+)*$"
         }
       }
     },

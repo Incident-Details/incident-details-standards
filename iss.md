@@ -2,305 +2,222 @@
 
 **Version 1.0 (draft)**
 
-ISS is a 0.0 to 10.0 score of the harm a cyber incident caused. It is built on one question: **who was harmed, and
-how badly?** It is published with a vector string, so anyone can recompute it from public facts.
+ISS is a 0.0 to 10.0 score of the harm a cyber incident did: **who was harmed, how many of them, and how badly for
+each one**. It is published with a vector string, so anyone can recompute it from public facts.
 
 The key words MUST, MUST NOT, SHOULD and MAY are used as described in RFC 2119.
 
-## The idea
+## 1. Principle
 
-"How severe was it?" has no single answer, because an incident harms different parties in different ways. ISS
-separates three:
+ISS measures harm done. It does not measure the attack's sophistication, the attacker's notoriety, the publicity,
+the ransom demanded or the risk of future harm. These are shown beside the score as Supplemental metrics and never
+change it.
 
-| Sub-score | Who | Measured |
+The Base does not list technologies. Every incident, of any kind, is described by the same few questions about the
+same three parties. The concrete cases (personal data, downtime, stolen keys) live in the
+[rating guidance](iss-guidance.md), which can grow without changing the standard.
+
+## 2. Metric groups and score names
+
+The structure follows CVSS v4.
+
+| Group | Question | Effect |
 |---|---|---|
-| **Organisation** (O) | The victim itself | Its own information (source code, contracts, internal documents: not personal data, which counts under People), its own systems and downtime, and its loss as a share of its revenue, which makes it relative to its size. The same $10 million is a footnote for a multinational and can end a firm of forty people. |
-| **People** (P) | The individuals whose data or safety was affected | Absolute: how many, how sensitive the data was, what became of it, and whether anyone's physical safety was put at risk. A person is harmed the same whether the organisation holding their data was large or small. |
-| **Society** (S) | Everyone else | An essential service the public depends on, other organisations hit through the victim, and the total economic loss. |
+| **Base** | Who was harmed, how many, how badly? | Sets the score |
+| **Assurance** | How well established is it? | Lowers it |
+| **Context** | How much does it matter to me? | Adjusts it, for one reader only |
+| **Supplemental** | What else should a reader know? | None |
 
-Each sub-score runs from 0 to 10, and the three combine into the ISS. An incident can ruin a small firm and matter
-to nobody else (O high, P and S low). It can also barely dent a giant while exposing a hundred million people
-(O low, P high). One number cannot tell these apart; three can. Every ISS is published with its three sub-scores.
-
-ISS measures **harm done**, not the attacker's skill, the risk to others or the likelihood of a repeat.
-
-## The vector
-
-The vector lists the twelve metrics in a fixed order:
-
-<!-- generated:order -->
-`ISS:1.0/OC:_/OI:_/OA:_/OL:_/PN:_/PD:_/PC:_/PS:_/SE:_/SR:_/SC:_/SL:_`
-<!-- /generated:order -->
-
-For example: `ISS:1.0/OA:X/OI:L/OL:L/PN:X/PD:S/PC:T/PS:R/SE:H/SR:C/SC:X/SL:X`.
-
-A vector is valid only if all of the following hold:
-
-1. It starts with `ISS:1.0`.
-2. It has all twelve metrics, in this order, each written `KEY:VALUE`.
-3. Each value is one listed for that metric below, or `U` (unknown).
-
-An implementation MUST reject any other vector rather than guess. `test-vectors/iss-1.0.json` lists invalid
-examples.
-
-## Metrics
-
-Every metric value has a **weight** between 0 and 1. For most metrics the weight is a *harm fraction*: the share of
-the worst harm that value represents. Three metrics are *multipliers* instead: they scale another harm and add
-nothing on their own.
-
-<!-- generated:metrics -->
-#### Organisation
-
-**OC, Confidentiality**
-
-| Value | Meaning | Weight |
+| Score | Groups | Use |
 |---|---|---|
-| `N` | none of the organisation's own information taken | 0 |
-| `L` | internal information taken or published: internal email, documents, staff directory | 0.15 |
-| `M` | confidential business information: contracts, financial or legal records, customer lists, plans, bids | 0.35 |
-| `H` | its most protected information: source code, trade secrets, designs, classified information, signing keys | 0.6 |
-| `U` | unknown | 0 (contributes nothing) |
+| `ISS-B` | Base | The harm as recorded |
+| `ISS-BA` | Base, Assurance | A record's headline score |
+| `ISS-BC`, `ISS-BAC` | with Context | A reader's own score; never published as a record's score |
 
-**OI, Integrity**
+A score is cited with its name, its vector and its date, because the facts change:
+`ISS-BA 7.3 · ISS:1.0/PB:M/PS:2/OB:L/OS:3/SB:H/SS:3/H:P-PRI2+O-FUN3+S-FUN3/AS:C · as of 2026-12-02`.
 
-| Value | Meaning | Weight |
-|---|---|---|
-| `N` | nothing altered | 0 |
-| `L` | data or systems altered or encrypted, then recovered | 0.25 |
-| `H` | data or systems destroyed or permanently lost | 0.6 |
-| `U` | unknown | 0 (contributes nothing) |
+## 3. Base metrics
 
-**OA, Availability**
+### 3.1 Parties
 
-| Value | Meaning | Weight |
-|---|---|---|
-| `N` | no disruption | 0 |
-| `L` | disrupted under 24 hours, or for a time not yet known | 0.15 |
-| `M` | 1 to 6 days | 0.35 |
-| `H` | 7 to 29 days | 0.55 |
-| `X` | 30 days or more | 0.75 |
-| `U` | unknown | 0 (contributes nothing) |
-
-**OL, Loss relative to revenue**
-
-| Value | Meaning | Weight |
-|---|---|---|
-| `N` | under 0.1% of annual revenue | 0 |
-| `L` | 0.1% to 0.9% | 0.2 |
-| `M` | 1% to 4.9% | 0.45 |
-| `H` | 5% to 19.9% | 0.7 |
-| `X` | 20% of annual revenue or more | 0.9 |
-| `U` | unknown | 0 (contributes nothing) |
-
-#### People
-
-**PN, People affected**
-
-| Value | Meaning | Weight |
-|---|---|---|
-| `N` | fewer than 1,000 | 0.08 |
-| `L` | 1,000 to 99,999 | 0.25 |
-| `M` | 100,000 to 9.9 million | 0.5 |
-| `H` | 10 million to 99.9 million | 0.7 |
-| `X` | 100 million or more | 0.85 |
-| `U` | unknown | 0 (contributes nothing) |
-
-**PD, Data sensitivity** (a multiplier)
-
-| Value | Meaning | Weight |
-|---|---|---|
-| `N` | no personal data | 0 |
-| `B` | contact details and other basic data | 0.6 |
-| `C` | passwords or other credentials | 0.8 |
-| `F` | financial data or government identifiers | 0.9 |
-| `S` | health, biometric, children's or other specially protected data | 1 |
-| `U` | unknown | 0.6 (the lowest real value) |
-
-**PC, Data outcome** (a multiplier)
-
-| Value | Meaning | Weight |
-|---|---|---|
-| `N` | data not affected | 0 |
-| `E` | exposed, no evidence it was taken | 0.5 |
-| `T` | taken by the attacker | 0.85 |
-| `P` | published or sold | 1 |
-| `U` | unknown | 0.5 (the lowest real value) |
-
-**PS, Physical safety**
-
-| Value | Meaning | Weight |
-|---|---|---|
-| `N` | no one put at risk | 0 |
-| `R` | people put at risk, for example care or emergency services degraded | 0.5 |
-| `I` | people injured | 0.7 |
-| `D` | one or more deaths attributed | 0.95 |
-| `U` | unknown | 0 (contributes nothing) |
-
-#### Society
-
-**SE, Essential service**
-
-| Value | Meaning | Weight |
-|---|---|---|
-| `N` | no essential service affected | 0 |
-| `D` | an essential service degraded | 0.3 |
-| `H` | an essential service halted | 0.6 |
-| `U` | unknown | 0 (contributes nothing) |
-
-**SR, Reach** (a multiplier)
-
-| Value | Meaning | Weight |
-|---|---|---|
-| `L` | local | 0.5 |
-| `R` | regional | 0.75 |
-| `C` | country-wide | 1 |
-| `G` | several countries | 1 |
-| `U` | unknown | 0.5 (the lowest real value) |
-
-**SC, Other organisations affected**
-
-| Value | Meaning | Weight |
-|---|---|---|
-| `N` | no other organisation affected | 0 |
-| `L` | fewer than 10 | 0.15 |
-| `M` | 10 to 99 | 0.35 |
-| `H` | 100 to 999 | 0.55 |
-| `X` | 1,000 or more | 0.75 |
-| `U` | unknown | 0 (contributes nothing) |
-
-**SL, Economic loss**
-
-| Value | Meaning | Weight |
-|---|---|---|
-| `N` | under $1 million | 0 |
-| `L` | $1 million to $9.9 million | 0.1 |
-| `M` | $10 million to $99.9 million | 0.25 |
-| `H` | $100 million to $999 million | 0.45 |
-| `X` | $1 billion or more | 0.65 |
-| `U` | unknown | 0 (contributes nothing) |
-<!-- /generated:metrics -->
-
-## How the numbers combine
-
-Harm fractions combine the way CVSS combines confidentiality, integrity and availability:
-
-```
-combine(a, b, …) = 1 − (1 − a)(1 − b)…
-```
-
-Each further harm raises the result, with diminishing returns. The total approaches 10 but never needs capping.
-
-Writing `w(K)` for the weight of metric K's value:
-
-```
-Organisation = combine( w(OA), w(OI), w(OL) )
-
-data         = w(PN) × w(PD) × w(PC)              when data was touched, else 0
-People       = combine( data, w(PS) )
-
-service      = w(SE) × w(SR) × duration(OA)        0 when SE is N or U
-Society      = combine( service, w(SC), w(SL) )
-
-ISS          = 10 × combine( Organisation, People, Society )
-```
-
-Sub-scores are reported as `10 × Organisation`, `10 × People` and `10 × Society`. The ISS and each sub-score are
-rounded to one decimal, half up. The ISS is computed from the unrounded sub-scores.
-
-**Data was touched** unless PC is `N`, or PD is `N`, or PN, PD and PC are all `U`. A million medical records
-published is not the same harm as a million email addresses left exposed. That is why data harm multiplies the
-count by sensitivity and by what became of the data.
-
-**Duration.** How long the service was down scales the harm to society. It is read from OA:
-
-<!-- generated:duration -->
-| OA value | Duration factor |
+| Party | Who counts |
 |---|---|
-| `U` | 0.35 |
-| `N` | 0 |
-| `L` | 0.35 |
-| `M` | 0.6 |
-| `H` | 0.85 |
-| `X` | 1 |
-<!-- /generated:duration -->
+| **People** (P) | Individuals harmed: customers, patients, staff, citizens |
+| **Organisations** (O) | The victim, and organisations harmed through it: clients of a breached supplier, hospitals behind a clearing house, members of a platform |
+| **Society** (S) | A population, through a function it shares: essential services, institutions, national security, public information |
 
-## Unknowns
+### 3.2 Breadth: how many (PB, OB, SB)
 
-Every metric accepts `U`, unknown.
+<!-- generated:breadth -->
+| Value | People | Organisations | Society |
+|---|---|---|---|
+| `N` | none (0) | none (0) | none (0) |
+| `L` | fewer than 1,000 (0.3) | 1 (0.3) | local: one municipality (0.4) |
+| `M` | 1,000 to 99,999 (0.5) | 2 to 9 (0.45) | regional: one first-level region (ISO 3166-2) (0.6) |
+| `H` | 100,000 to 9.9 million (0.7) | 10 to 99 (0.6) | national: several regions of one country, or a nationwide function (0.8) |
+| `V` | 10 million to 99.9 million (0.85) | 100 to 999 (0.8) | several countries (0.9) |
+| `X` | 100 million or more (1) | 1,000 or more (1) | global: countries on several continents (1) |
+| `U` | unknown | unknown | unknown |
+<!-- /generated:breadth -->
 
-- An unknown **harm** contributes nothing (weight 0).
-- An unknown **multiplier** (PD, PC, SR) takes its lowest real value.
-- An unknown **count** (PN `U`) still means "some people" once data is known to have been touched. The data harm
-  then uses the weight of PN `N`, the smallest count.
+Society's breadth is read from administrative units (ISO 3166-2). One municipality is local and one first-level
+region is regional. Several regions of one country, or a nationwide function, is national.
 
-The score is therefore a **floor**: it rises as harms come to light. A fact that rules a harm out, for example PC
-becoming `N`, can lower it.
+### 3.3 Severity: how badly, for each one (PS, OS, SS)
 
-<!-- generated:provisional -->
-A score is **provisional** when fewer than 4 of the 12 metrics are known.
-<!-- /generated:provisional -->
-A provisional score SHOULD be shown as "at least" the number.
+There is one scale for every party and every kind of harm. Duration and irreversibility are part of it: what cannot
+be undone is `4`.
 
-## Levels
+<!-- generated:severity -->
+| Value | Level | Meaning | Weight |
+|---|---|---|---|
+| `0` | None | no harm | 0 |
+| `1` | Minor | inconvenience, fully recoverable without outside help | 0.2 |
+| `2` | Significant | real damage, recoverable with effort, time or outside help | 0.45 |
+| `3` | Serious | lasting damage, hard to recover from | 0.7 |
+| `4` | Critical | irreversible or existential: death, ruin, permanent loss of an essential function | 1 |
+| `U` | Unknown | | |
+<!-- /generated:severity -->
 
-| ISS | Level |
+### 3.4 Harms: what kind (H)
+
+Each party can suffer several harms. Each is written `party-KIND severity`, such as `P-PRI3`.
+
+<!-- generated:harms -->
+| Code | Kind |
 |---|---|
-| 9.0 to 10.0 | critical |
-| 7.0 to 8.9 | high |
-| 4.0 to 6.9 | medium |
-| 0.0 to 3.9 | low |
+| `LIF` | Life and health |
+| `MIN` | Mental wellbeing |
+| `PRI` | Privacy and confidentiality |
+| `PRO` | Property and money |
+| `FUN` | Ability to function |
+| `SEC` | Security |
+| `TRU` | Trust |
+<!-- /generated:harms -->
 
-## Setting the metrics from the facts
+### 3.5 Rules
 
-A metric is set from what a public source states. When no source states it, it is `U`. It is never estimated.
+1. **A party's severity is its worst harm.** Several harms of one party do not add up.
+2. **Each harm is rated for the party it falls on.** A company's closure is a harm to the company (`O-FUN4`) and
+   another to its staff (`P-PRO` or `P-FUN`).
+3. **Established, not feared.** A harm is recorded only when a source establishes it. A feared harm is Supplemental.
+4. **Never the attacker's word.** A figure or a harm that only the attacker gives MUST NOT set the Base. A count the
+   attacker gave MAY be used once the incident itself is confirmed by the victim or an authority.
+5. **Absolute breadth, relative severity.** Breadth counts parties in absolute numbers. Severity is how bad it was
+   for each one, so a loss is judged against the size of whoever suffered it.
+6. **Breadth and severity describe the same parties.** When the victim suffered badly and many others mildly, both
+   pairs are rated and the one with the larger harm is kept. Only its harms are listed.
 
-| Metric | Rule |
+## 4. Vector
+
+```
+ISS:1.0/PB:_/PS:_/OB:_/OS:_/SB:_/SS:_[/H:…][/AS:_][/AC:_][/CN:_][/OA:_][/CO:_][/RN:_][/DP:_][/SP:_][/NT:_]
+```
+
+1. The six Base metrics are mandatory and in this order.
+2. `H` lists the harms, separated by `+`. When `H` lists a harm for a party, that party's severity MUST equal its
+   worst harm.
+3. The optional metrics follow in the order above, each at most once. A metric left out is `X`, not defined.
+4. An implementation MUST reject any other vector rather than guess.
+
+## 5. Scoring
+
+```
+harm(party) = w(breadth) × w(severity)
+ISS-B       = 10 × [ 1 − (1 − harm_P)(1 − harm_O)(1 − harm_S) ]
+ISS-BA      = ISS-B × w(AS)
+```
+
+The party harms are published too, as `10 × harm(party)`.
+
+**Unknowns.** A party with one dimension known and the other `U` takes the lowest value of the unknown one (`L` or
+`1`). A party with both unknown counts for nothing, as does one whose breadth is `N` or whose severity is `0`. When
+no party is known at all there is no score, because no harm is established. The score is a floor that rises as
+facts come out.
+
+**Rounding.** Each intermediate product is rounded to 5 decimals, then each score to 1 decimal, half up.
+
+## 6. Assurance (AS)
+
+<!-- generated:assurance -->
+| Value | Meaning | Weight |
+|---|---|---|
+| `C` | Confirmed: by the victim, a regulator, a court or law enforcement | 1 |
+| `R` | Reported: by credible press or researchers, with no statement from the victim | 0.9 |
+| `D` | Disputed: denied, or contradicted by the evidence | 0.4 |
+| `A` | Claimed: by the attacker only: no harm is established and there is no score | no score |
+| `X` | Not defined: treated as confirmed | 1 |
+<!-- /generated:assurance -->
+
+A bare attacker's claim establishes no harm. It has no score until a source other than the attacker establishes one.
+
+## 7. Context (the reader's view)
+
+| Metric | Values | Effect |
+|---|---|---|
+| `RP`, `RO`, `RS` | `L` 0.5 · `M` 1.0 · `H` 1.5 · `X` = M | How much the people, organisations or society harmed matter to the reader. Multiplies that party's harm, capped at 1 |
+| `RC` | `Y` · `X` | Attack complexity counts for the reader: ISS-BC is multiplied by `T` 1.25 · `O` 1.00 · `A` 0.85 · `U` 1.00, capped at 10 |
+| `M*` | any Base value | A Base metric the reader replaces with what they know privately, such as `MPB:V` |
+
+## 8. Supplemental (shown, never scored)
+
+| Metric | Values |
 |---|---|
-| OA | How long the victim's main services were unavailable or degraded. When a source reports a disruption without a duration, use `L`. Zero hours is `N`. |
-| OI | Whether the victim's data or systems were changed. Ransomware encryption is `L` when systems were restored and `H` when data was permanently lost. Wipers are `H`. |
-| OL | The victim's total loss divided by its annual revenue around the time of the incident. The loss includes ransom paid, interruption, remediation, fines and settlements. For public bodies and non-profits, use the annual budget. If either figure is unknown, OL is `U`. |
-| PN | The number of people affected. When only a record count is published, use it. A later, larger figure from the victim or a regulator replaces an earlier estimate. |
-| PD | The most sensitive kind of personal data involved. |
-| PC | What became of the data. *Exposed* means reachable with no evidence that anyone took it. |
-| PS | Harm to physical safety. `R` needs a source saying that people were put at risk, for example that emergency care was diverted. `D` needs an attribution by an authority or a court. |
-| SE | The effect on a service the public depends on: care, energy, water, transport, payments, emergency response, core government services. Being in a critical sector is not enough; the service itself must have been affected. |
-| SR | How widely that service was affected. |
-| SC | Other organisations affected through the victim, for example customers of a compromised supplier, members of a hacked platform, or hospitals behind a clearing house. |
-| SL | The total economic loss in US dollars, across the victim and others, where reported. |
+| `AC` Attack complexity | `T` trivial · `O` ordinary · `A` advanced · `U` not established |
+| `CN` Claimed count | the attacker's figure, in the PB bands |
+| `OA` Onward access | `N` none · `L` own staff's credentials · `H` access into others' systems · `LR`, `HR` the same, revoked |
+| `CO` Cost | order of magnitude in US dollars: `3` thousands … `9` billions or more |
+| `RN` Ransom | `N` none demanded · `R` refused · `P` paid |
+| `DP` Depth of compromise | `B` business network · `O` operational systems · `S` safety systems |
+| `SP` Spread | `S` single victim · `C` part of a campaign · `O` origin of a supply-chain attack |
+| `NT` Notification of the people affected | `T` timely · `L` late · `N` none |
 
-**Claimed figures.** A count given only by the attacker, for example on a leak site, MUST NOT set PN until the
-incident is confirmed by the victim, a regulator or a court. It is shown, marked as claimed, and it is not added to
-any total.
+**Attack complexity is derived from the established [ICE](ice.md) cause**, never from how the victim describes the
+attack:
+- **trivial:** ICE-105, ICE-501, ICE-502, ICE-503, ICE-701;
+- **advanced:** ICE-103, ICE-202, ICE-402;
+- **ordinary:** every other cause.
 
-**Supply chains.** People counted in an origin incident are not counted again in its downstream records. The number
-of downstream incidents and affected organisations sets SC on the origin record.
+When several causes are established, the simplest sets it, because it is the one that let the incident happen.
 
-## Reference incidents
+## 9. Levels
 
-These vectors fix the scale. Any change to a weight must keep them in a defensible order. The figures are the
-publicly reported ones, rounded.
+| Level | ISS-BA | Typically means |
+|---|---|---|
+| None | 0.0 | No harm established |
+| Low | 0.1–3.9 | Harm limited and recoverable |
+| Medium | 4.0–6.9 | Real harm to many, or lasting harm to a few |
+| High | 7.0–8.9 | Serious harm to millions, or to a function a population depends on |
+| Critical | 9.0–10.0 | Serious harm at national or wider scale, or loss of life |
+
+## 10. Reference incidents
 
 <!-- generated:anchors -->
-| Incident | Vector | ISS | Organisation | People | Society |
-|---|---|---|---|---|---|
-| **NotPetya at Maersk (2017)**<br>Global shipping halted for about ten days, 45,000 PCs rebuilt, about $300M lost on $31B revenue. | `ISS:1.0/OC:N/OI:H/OA:H/OL:L/PN:N/PD:N/PC:N/PS:N/SE:H/SR:G/SC:X/SL:H` | 9.9 critical | 8.6 | 0.0 | 9.3 |
-| **Change Healthcare (2024)**<br>US claims processing down for a month, data on about 100M people stolen, $2.87B lost on about $400B revenue. | `ISS:1.0/OC:U/OI:L/OA:X/OL:L/PN:X/PD:S/PC:T/PS:R/SE:H/SR:C/SC:X/SL:X` | 10.0 critical | 8.5 | 8.6 | 9.7 |
-| **Equifax (2017)**<br>Identity data on 147M people stolen, about $1.4B in costs on $3.4B revenue, no outage. | `ISS:1.0/OC:U/OI:N/OA:N/OL:X/PN:X/PD:F/PC:T/PS:N/SE:N/SR:U/SC:N/SL:X` | 9.9 critical | 9.0 | 6.5 | 6.5 |
-| **Colonial Pipeline (2021)**<br>Fuel pipeline shut for six days across the US East Coast, $4.4M ransom, about 100 GB of corporate data and about 6,000 people's data stolen. | `ISS:1.0/OC:M/OI:L/OA:M/OL:U/PN:L/PD:F/PC:T/PS:N/SE:H/SR:R/SC:M/SL:L` | 8.9 high | 6.8 | 1.9 | 5.7 |
-| **A 50-person firm hit by ransomware**<br>Encrypted and restored in five days, 3,000 clients' identity documents stolen, $400,000 lost on $5M revenue. | `ISS:1.0/OC:U/OI:L/OA:M/OL:H/PN:L/PD:F/PC:T/PS:N/SE:N/SR:U/SC:N/SL:N` | 8.8 high | 8.5 | 1.9 | 0.0 |
-| **Source code and signing keys stolen from a software vendor**<br>Repositories and a code-signing key taken and published; no personal data, no outage. | `ISS:1.0/OC:H/OI:N/OA:N/OL:U/PN:N/PD:N/PC:N/PS:N/SE:N/SR:U/SC:U/SL:U` | 6.0 medium | 6.0 | 0.0 | 0.0 |
-| **A credential breach of 8.6M accounts**<br>Email addresses and password hashes stolen and sold; nothing else known. | `ISS:1.0/OC:U/OI:U/OA:U/OL:U/PN:M/PD:C/PC:P/PS:U/SE:U/SR:U/SC:U/SL:U` | 4.0 medium, provisional | 0.0 | 4.0 | 0.0 |
-| **A 90-minute DDoS on a national login service**<br>Government services unreachable country-wide for an hour and a half; no data involved. | `ISS:1.0/OC:N/OI:N/OA:L/OL:U/PN:N/PD:N/PC:N/PS:N/SE:H/SR:C/SC:N/SL:U` | 3.3 low | 1.5 | 0.0 | 2.1 |
-| **An unverified leak-site claim**<br>A ransomware group lists a company. Nothing else is known. | `ISS:1.0/OC:U/OI:U/OA:U/OL:U/PN:U/PD:U/PC:T/PS:U/SE:U/SR:U/SC:U/SL:U` | 0.4 low, provisional | 0.0 | 0.4 | 0.0 |
+| Incident | Vector | ISS-B | ISS-BA |
+|---|---|---|---|
+| **Change Healthcare (2024)**<br>Health data of about 190 million people taken; thousands of providers unable to bill; US care payments disrupted. | `ISS:1.0/PB:X/PS:3/OB:X/OS:3/SB:H/SS:3/H:P-PRI3+O-FUN3+O-PRO3+S-FUN3/AS:C/AC:O/RN:P/SP:O` | 9.6 | 9.6 critical |
+| **Equifax (2017)**<br>Identity data of 147 million people taken; national trust in credit reporting hit. | `ISS:1.0/PB:X/PS:3/OB:L/OS:3/SB:H/SS:2/H:P-PRI3+O-PRO2+O-TRU3+S-TRU2/AS:C/AC:O` | 8.5 | 8.5 high |
+| **Colonial Pipeline (2021)**<br>Fuel supply cut across several US states for six days; about 6,000 people's data taken. | `ISS:1.0/PB:M/PS:2/OB:L/OS:3/SB:H/SS:3/H:P-PRI2+O-FUN3+S-FUN3/AS:C/AC:O/RN:P` | 7.3 | 7.3 high |
+| **Microsoft signing key (2023)**<br>Email of about 25 organisations read, including US government agencies. | `ISS:1.0/PB:U/PS:U/OB:M/OS:3/SB:H/SS:3/H:O-PRI3+S-SEC3/AS:C/AC:A/OA:HR` | 7.0 | 7.0 high |
+| **A 50-person firm, exposed database**<br>3,000 clients' identity documents taken from a database left open. | `ISS:1.0/PB:M/PS:2/OB:L/OS:2/SB:N/SS:0/H:P-PRI2+O-TRU2/AS:C/AC:T` | 3.3 | 3.3 low |
+| **A software vendor's source code stolen**<br>Repositories taken; nothing else known. | `ISS:1.0/PB:N/PS:0/OB:L/OS:3/SB:N/SS:0/H:O-PRI3/AS:C/AC:U/OA:H` | 2.1 | 2.1 low |
+| **A bare leak-site claim**<br>A group lists a company. No harm is established, so there is no score. | `ISS:1.0/PB:U/PS:U/OB:L/OS:U/SB:U/SS:U/AS:A/CN:H` | 0.6 | not scored |
 <!-- /generated:anchors -->
 
 `test-vectors/iss-1.0.json` holds these and further vectors at the edges of the formula, with the scores an
 implementation must give.
 
-## Limits
+## 11. Calibration, before ISS is declared stable
 
-- ISS 1.0's weights were set by the authors and checked against the reference incidents. They have not yet been
-  calibrated with a panel of incident responders.
-- ISS is a floor built from public facts. Two incidents with the same score can differ in harm that was never
-  made public.
+1. **Ordering targets:** pairs of real incidents whose order nobody disputes. The weights must respect them.
+2. **Expert ranking:** practitioners rank pairs of real records. The weights are fitted to their rankings and the
+   data is published.
+3. **Agreement test:** two analysts rate the same records independently. The guidance is rewritten wherever they
+   disagree.
+
+## 12. Limits
+
+- The weights are provisional: set by judgement and checked against the reference incidents.
+- A record not rated by an analyst is rated by the rules of the guidance from its stored facts, which often leaves a
+  party unknown.
